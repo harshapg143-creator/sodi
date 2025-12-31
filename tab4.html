@@ -1,0 +1,245 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Happy New Year Baby 🎆</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      padding: 20px 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(135deg, #ffd6e8, #e0c3fc, #cdb4db);
+      animation: bgMove 10s infinite alternate;
+      font-family: "Comic Sans MS", cursive;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: left; }
+      100% { background-position: right; }
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 6vw, 2.6rem);
+      margin: 10px 0;
+      z-index: 2;
+    }
+
+    h2 {
+      font-size: clamp(1rem, 4vw, 1.3rem);
+      font-weight: normal;
+      padding: 0 10px;
+      z-index: 2;
+    }
+
+    #babyName {
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+      font-weight: bold;
+      color: #ff4d6d;
+      animation: glow 2s infinite alternate;
+      margin-bottom: 10px;
+      z-index: 2;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 6px #ff9a9e; }
+      to { text-shadow: 0 0 18px #ff4d6d, 0 0 32px #ff9a9e; }
+    }
+
+    #message {
+      margin-top: 15px;
+      font-size: clamp(1.1rem, 4vw, 1.4rem);
+      font-weight: bold;
+      min-height: 60px;
+      padding: 0 10px;
+      background: linear-gradient(90deg, #ff4d6d, #8a2be2, #ff9a9e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      z-index: 2;
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: clamp(18px, 5vw, 26px);
+      animation: floatUp 6s linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(100vh); opacity: 1; }
+      to { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: white;
+      border-radius: 50%;
+      animation: sparkleBurst 1.2s ease-out forwards;
+      z-index: 4;
+    }
+
+    @keyframes sparkleBurst {
+      from { transform: scale(0); opacity: 1; }
+      to { transform: scale(2.5); opacity: 0; }
+    }
+
+    .kitty {
+      position: fixed;
+      width: clamp(55px, 14vw, 120px);
+      z-index: 3;
+      animation: floatKitty 4s ease-in-out infinite;
+    }
+
+    .top-left { top: 10px; left: 10px; }
+    .top-right { top: 10px; right: 10px; }
+    .bottom-left { bottom: 10px; left: 10px; }
+    .bottom-right { bottom: 10px; right: 10px; }
+
+    @keyframes floatKitty {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+
+    #popup {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+      padding: 20px;
+    }
+
+    #popup div {
+      background: #fff0f6;
+      padding: 28px;
+      border-radius: 25px;
+      font-size: clamp(1.3rem, 5vw, 1.8rem);
+      animation: pop 0.6s ease;
+      text-align: center;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.5); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+
+<img src="kitty3.png" class="kitty top-left">
+<img src="kitty4.jfif" class="kitty top-right">
+<img src="kitty5.jfif" class="kitty bottom-left">
+<img src="kitty6.jfif" class="kitty bottom-right">
+
+<h1><b>Happy New Year, My chinni 🧸💖</b></h1>
+<div id="babyName"></div>
+<h2>You were the most beautiful part of last year,you will be the most beautiful part in this year as well and i wanna start the first moment of this year with you💝💌My heart chose you again & again 💌</h2>
+
+<div id="message"></div>
+
+<canvas id="fire"></canvas>
+<audio id="music" src="music.mp3"></audio>
+
+
+<script>
+  const BABY_NAME = "Keerthi (sodi)";
+  document.getElementById("babyName").innerText = BABY_NAME + " 💕";
+
+  const msgBox = document.getElementById("message");
+
+  const c = document.getElementById("fire");
+  const ctx = c.getContext("2d");
+
+  function resizeCanvas() {
+    c.width = window.innerWidth;
+    c.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener("resize", resizeCanvas);
+
+  function firework() {
+    ctx.fillStyle = `hsl(${Math.random()*360},100%,50%)`;
+    ctx.beginPath();
+    ctx.arc(Math.random()*c.width, Math.random()*c.height/2, 4, 0, Math.PI*2);
+    ctx.fill();
+  }
+
+  function heart() {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "💖";
+    h.style.left = Math.random()*100 + "vw";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 6000);
+  }
+
+  function sparkleExplosion() {
+    for (let i = 0; i < 30; i++) {
+      const s = document.createElement("div");
+      s.className = "sparkle";
+      s.style.left = Math.random()*100 + "vw";
+      s.style.top = Math.random()*100 + "vh";
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 1200);
+    }
+  }
+
+  const messages = [
+    "Happy New Year my Chinni 🧸💖",
+    "A new year, same us 💞",
+    "My heart chose you again 🥺💗",
+    "Forever starts with you ✨"
+  ];
+
+  let mi = 0, ci = 0;
+  function typeMsg() {
+    if (ci < messages[mi].length) {
+      msgBox.innerHTML += messages[mi].charAt(ci++);
+      setTimeout(typeMsg, 70);
+    } else {
+      setTimeout(() => {
+        msgBox.innerHTML = "";
+        ci = 0;
+        mi = (mi + 1) % messages.length;
+        typeMsg();
+      }, 2000);
+    }
+  }
+
+  sparkleExplosion();
+  document.getElementById("music").play().catch(()=>{});
+  setInterval(firework, 120);
+  setInterval(heart, 800);
+  typeMsg();
+
+  setTimeout(() => {
+    document.getElementById("popup").style.display = "flex";
+  }, 8000);
+</script>
+
+</body>
+</html>

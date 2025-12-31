@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For You 💖</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body.center {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #2b0a3d, #5a0f3d);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-family: Arial, sans-serif;
+    }
+    h1 {
+  text-shadow: 0 0 10px black;
+}
+
+    .photo {
+      width: 200px;
+      height: 200px;
+      border-radius: 80%;
+      border: 4px solid black;
+      margin-bottom: 20px;
+    }
+
+    /* 🐱 TOP LEFT KITTY */
+    .kitty-left {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      width: 150px;
+      z-index: 10;
+      animation: float 2s ease-in-out infinite;
+    }
+     /* ✨ GLOWING DOTS */
+    .dot {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      background: rgba(255,255,255,0.8);
+      border-radius: 50%;
+      animation: glow 3s infinite alternate;
+      z-index: 1;
+    }
+
+    @keyframes glow {
+      from { opacity: 0.2; }
+      to { opacity: 1; }
+    }
+
+    /* ⭐ FALLING STARS */
+    .star {
+      position: fixed;
+      top: -20px;
+      font-size: 14px;
+      animation: fall 6s linear;
+      z-index: 1;
+      opacity: 0.8;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+
+    /* 🐱🐱 TOP RIGHT KITTIES */
+    .kitty-right {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      display: flex;
+      flex-direction: column; /* stack */
+      gap: 6px;
+      z-index: 10;
+    }
+
+    .kitty-right img {
+      width: 150px;
+      animation: float 2.2s ease-in-out infinite;
+    }
+
+    /* Floating animation */
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+      100% { transform: translateY(0); }
+    }
+
+    /* Mobile size */
+    @media (max-width: 768px) {
+      .kitty-left {
+        width: 50px;
+      }
+      .kitty-right img {
+        width: 45px;
+      }
+    }
+  </style>
+</head>
+<body class="center">
+  <!-- 🐱 TOP LEFT -->
+<img src="kitty.gif" class="kitty-left">
+
+<!-- 🐱🐱 TOP RIGHT (CUTE STACK) -->
+<div class="kitty-right">
+  <img src="kitty2.gif">
+  
+</div>
+
+<img src="image.jpeg" class="photo">
+<h1 id="typing"></h1>
+<p><b>I just want you to know that you matter to me more than words can say☺️. Your honesty, and care mean everything for me. nd I’m always thankful for our friendship(hendthi) and for you being a part of my life🫶🤗.You’re not just my friend, you’re someone I can laugh with, talk to, and be myself around. Life feels easier knowing I have you. I truly value our bond and hope it stays forever👀💓,if sometimes misunderstanding(i hope not so happen🤞)happen thn sit and talk together and lets try to solve the problem💝🩵.It’s unbelievable how quickly you became someone my heart feels at home with. In such little time, you’ve turned into a feeling I don’t want to lose.nd i stll remeber the day i met u "JULY 22 2025"😭🩵, this day added to one of my favorite day...dont worry your birthday is also special for me "AUG 07 2006"🫶 but, the day i met u tht feels me more special to me🫠🥰.i want say tht this bond/relationship never ends🤞💜.and this past 6 Months is one of my favorite days,and u also u can say this half year "2025" is good and beautiful days for me🩵👀💓</p></b>
+
+<script>
+const text ="For My Chinni 💕";
+let i = 0;
+function type() {
+  if (i < text.length) {
+    typing.innerHTML += text.charAt(i);
+    i++;
+    setTimeout(type, 100);
+  }
+}
+type();
+/* ✨ Create glowing dots */
+  for (let i = 0; i < 40; i++) {
+    const dot = document.createElement("div");
+    dot.className = "dot";
+    dot.style.left = Math.random() * 100 + "vw";
+    dot.style.top = Math.random() * 100 + "vh";
+    dot.style.animationDelay = Math.random() * 3 + "s";
+    document.body.appendChild(dot);
+  }
+
+  /* ⭐ Falling stars */
+  setInterval(() => {
+    const star = document.createElement("div");
+    star.className = "star";
+    star.innerHTML = "⭐";
+    star.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(star);
+
+    setTimeout(() => star.remove(), 6000);
+  }, 1200);
+</script>
+<button onclick="goNext()"><b><h3> Next Surprise 💕</h3></b></button>
+
+<script>
+function goNext() {
+  window.open("tab3.html", "_blank");
+}
+</script>
+<style>
+    body {
+      margin: 0;
+      background: black;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+</style>
+ 
+</body>
+</html>

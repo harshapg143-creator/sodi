@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Memories ✨</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #05040a, #0b1020, #02030a);
+      animation: bgMove 12s infinite alternate;
+      font-family: "Comic Sans MS", cursive;
+      color: white;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: left; }
+      100% { background-position: right; }
+    }
+
+    /* 🌙 NIGHT STARS */
+    .star {
+      position: fixed;
+      width: 3px;
+      height: 3px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.6;
+      animation: twinkle 3s infinite;
+      z-index: 0;
+    }
+
+    @keyframes twinkle {
+      0%,100% { opacity: 0.2; }
+      50% { opacity: 0.9; }
+    }
+
+    /* 📸 POLAROID FRAME */
+    .polaroid {
+      background: white;
+      padding: 15px 15px 55px;
+      border-radius: 10px;
+      box-shadow: 0 25px 40px rgba(0,0,0,0.6);
+      z-index: 2;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    img {
+      width: 85vw;
+      max-width: 420px;
+      border-radius: 6px;
+      display: block;
+      filter: blur(8px);
+      opacity: 0;
+      transition: filter 1.6s ease, opacity 1.2s ease;
+    }
+
+    img.show {
+      filter: blur(0);
+      opacity: 1;
+    }
+
+    .caption {
+      margin-top: 10px;
+      font-size: 1rem;
+      color: #555;
+    }
+
+    /* 💬 MEMORY LOADING */
+    #loading {
+      position: fixed;
+      top: 15%;
+      font-size: 1.2rem;
+      background: rgba(0,0,0,0.5);
+      padding: 8px 18px;
+      border-radius: 20px;
+      animation: fadeOut 2s forwards;
+      z-index: 3;
+    }
+
+    @keyframes fadeOut {
+      0% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- 🌙 STARS -->
+<script>
+  for (let i = 0; i < 60; i++) {
+    const s = document.createElement("div");
+    s.className = "star";
+    s.style.left = Math.random()*100 + "vw";
+    s.style.top = Math.random()*100 + "vh";
+    s.style.animationDuration = Math.random()*3 + 2 + "s";
+    document.body.appendChild(s);
+  }
+</script>
+
+<!-- 💬 LOADING TEXT -->
+<div id="loading"> Cute Memory loading… 💭👀</div>
+
+<!-- 📸 POLAROID SLIDESHOW (CLICK TO NEXT) -->
+<div class="polaroid" onclick="nextSlide()">
+  <img id="slide" src="img1.jpeg" class="show">
+  <div class="caption">Captured with love 💗</div>
+</div>
+
+<script>
+  const images = [
+    "img1.jpeg","img2.jpeg","img3.jpeg","img4.jpeg","img5.jpeg",
+    "img6.jpeg","img7.jpeg","img8.jpeg","img9.jpeg","img10.jpeg",
+    "img11.jpeg","img12.jpeg","img13.jpeg","img14.jpeg","img15.jpeg",
+    "img16.jpeg","img17.jpeg","img18.jpeg","img19.jpeg","img20.jpeg",
+    "img21.jpeg","img22.jpeg","img23.jpeg","img24.jpeg","img25.jpeg",
+    "img26.jpeg","img27.jpeg","img28.jpeg","img29.jpeg","img30.jpeg"
+  ];
+
+  let index = 0;
+  const slide = document.getElementById("slide");
+
+  function showSlide() {
+    slide.classList.remove("show");
+    setTimeout(() => {
+      slide.src = images[index];
+      slide.classList.add("show");
+    }, 400);
+  }
+
+  function nextSlide() {
+    index = (index + 1) % images.length;
+    showSlide();
+  }
+
+  // Auto slideshow
+  setInterval(nextSlide, 3000);
+
+  // Redirect after 1 minute
+  setTimeout(() => {
+    window.location.href = "tab4.html";
+  }, 60000);
+</script>
+
+</body>
+</html>

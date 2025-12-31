@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Open Surprise 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-family: "Comic Sans MS", cursive;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    transition: background 2s;
+  }
+
+  /* 🎀 HANGING RIBBONS */
+  .ribbon {
+    position: fixed;
+    top: 0;
+    width: 6px;
+    height: 80px;
+    background: linear-gradient(#ff9a9e, #fad0c4);
+    border-radius: 10px;
+    animation: sway 3s ease-in-out infinite;
+    z-index: 0;
+    opacity: 0.7;
+  }
+
+  @keyframes sway {
+    0% { transform: rotate(0deg); }
+    50% { transform: rotate(6deg); }
+    100% { transform: rotate(0deg); }
+  }
+
+  /* 🐾 PAW PRINTS */
+  .paw {
+    position: fixed;
+    font-size: 20px;
+    opacity: 0.15;
+    z-index: 0;
+  }
+
+  /* 💗 PINK BUBBLES */
+  .bubble {
+    position: fixed;
+    bottom: -40px;
+    width: 25px;
+    height: 25px;
+    background: radial-gradient(circle, #ffd1dc, #ff9eb5);
+    border-radius: 50%;
+    opacity: 0.35;
+    animation: bubbleUp 10s linear infinite;
+    z-index: 0;
+  }
+
+  @keyframes bubbleUp {
+    from { transform: translateY(0); }
+    to { transform: translateY(-120vh); }
+  }
+
+  /* 🌈 PASTEL HEARTS */
+  .pastel-heart {
+    position: fixed;
+    font-size: 22px;
+    animation: floatHeart 9s linear infinite;
+    opacity: 0.5;
+    z-index: 0;
+  }
+
+  @keyframes floatHeart {
+    from { transform: translateY(110vh); }
+    to { transform: translateY(-20vh); }
+  }
+
+  h1 {
+    color: #ffb6c1;
+    text-shadow: 0 0 15px #ff69b4;
+    animation: glow 2s infinite alternate;
+    z-index: 2;
+  }
+
+  @keyframes glow {
+    from { text-shadow: 0 0 10px #ff69b4; }
+    to { text-shadow: 0 0 25px #ff1493; }
+  }
+
+  h2 {
+    color: white;
+    text-shadow: 0 0 10px black;
+    z-index: 2;
+  }
+
+  .photos {
+    display: flex;
+    gap: 15px;
+    margin: 20px 0;
+    z-index: 2;
+  }
+
+  .photos img {
+    width: 350px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 18px;
+    border: 3px solid #ffb6c1;
+  }
+
+  button {
+    padding: 14px 36px;
+    border-radius: 35px;
+    border: none;
+    background: linear-gradient(135deg, #ff69b4, #ff1493);
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    margin-top: 10px;
+    box-shadow: 0 0 25px rgba(255,105,180,0.8);
+    animation: bounce 1.6s infinite;
+    z-index: 2;
+    position: relative;
+  }
+
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  /* 🐱 CORNER KITTIES */
+  .corner-kitty {
+    position: fixed;
+    width: 120px;
+    z-index: 3;
+    animation: cornerFloat 4s ease-in-out infinite;
+  }
+
+  .top-left { top: 10px; left: 10px; }
+  .top-right { top: 10px; right: 10px; }
+  .bottom-left { bottom: 10px; left: 10px; }
+  .bottom-right { bottom: 10px; right: 10px; }
+
+  @keyframes cornerFloat {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+  }
+
+  @media (max-width: 768px) {
+    .photos img { width: 90px; height: 90px; }
+    .corner-kitty { width: 60px; }
+  }
+</style>
+
+<body>
+
+<!-- 🎀 RIBBONS -->
+<script>
+  for (let i = 0; i < 14; i++) {
+    const r = document.createElement("div");
+    r.className = "ribbon";
+    r.style.left = Math.random()*100 + "vw";
+    r.style.height = Math.random()*50 + 60 + "px";
+    document.body.appendChild(r);
+  }
+
+  /* 🐾 PAWS */
+  for (let i = 0; i < 35; i++) {
+    const p = document.createElement("div");
+    p.className = "paw";
+    p.innerHTML = "🐾";
+    p.style.left = Math.random()*100 + "vw";
+    p.style.top = Math.random()*100 + "vh";
+    document.body.appendChild(p);
+  }
+
+  /* 💗 BUBBLES */
+  setInterval(() => {
+    const b = document.createElement("div");
+    b.className = "bubble";
+    b.style.left = Math.random()*100 + "vw";
+    b.style.width = b.style.height = Math.random()*20 + 15 + "px";
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), 10000);
+  }, 1200);
+
+  /* 🌈 HEARTS */
+  const hearts = ["💗","💖","💝","💞"];
+  setInterval(() => {
+    const h = document.createElement("div");
+    h.className = "pastel-heart";
+    h.innerHTML = hearts[Math.floor(Math.random()*hearts.length)];
+    h.style.left = Math.random()*100 + "vw";
+    h.style.animationDuration = Math.random()*4 + 7 + "s";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 9000);
+  }, 1500);
+</script>
+
+<!-- 🐱 CORNER KITTIES -->
+<img src="kitty7.jfif" class="corner-kitty top-left">
+<img src="kitty8.jfif" class="corner-kitty top-right">
+<img src="kitty9.jfif" class="corner-kitty bottom-left">
+<img src="kitty10.jfif" class="corner-kitty bottom-right">
+
+<h1>Hey Bvcc… my baby 🎀🧸</h1>
+
+<div class="photos">
+  <img src="photo.jpeg">
+  <img src="photo2.jpeg">
+</div>
+
+<h2>Something magical is waiting just for you 💜💝</h2>
+
+<button onclick="openTabs(event)"><b><h3>Tap me baby 💖</h3></b></button>
+
+<script>
+  function openTabs(e) {
+    window.open("tab2.html", "_blank");
+    setTimeout(() => window.open("tab3.html", "_blank"), 2000);
+    setTimeout(() => window.open("tab4.html", "_blank"), 4000);
+  }
+</script>
+
+</body>
+</html>
